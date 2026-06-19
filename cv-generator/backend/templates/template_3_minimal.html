@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block extra_style %}
+body {
+    font-family: 'Outfit', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    color: #1F2937;
+    line-height: 1.6;
+}
+h2 {
+    color: #374151;
+    border-bottom: 1px solid #E5E7EB;
+    font-weight: 500;
+    padding-bottom: 2px;
+    margin-top: 20px;
+    font-size: 12pt;
+}
+.name-minimal h1 {
+    font-size: 28pt;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 2px;
+    text-transform: none;
+    letter-spacing: -0.5px;
+}
+.contact-minimal {
+    font-size: 9pt;
+    color: #4B5563;
+    margin-bottom: 20px;
+}
+.contact-minimal a, .contact-minimal span {
+    color: #4B5563;
+    text-decoration: none;
+    margin-right: 15px;
+}
+.bold-accent {
+    color: #111827;
+    font-weight: 600;
+}
+.item-header {
+    font-size: 10pt;
+}
+.item-sub {
+    font-size: 9pt;
+    color: #6B7280;
+}
+.badge {
+    background: #F3F4F6;
+    color: #374151;
+    border-radius: 0px;
+    border-bottom: 1.5px solid #D1D5DB;
+    font-weight: 500;
+}
+{% endblock %}
+
+{% block content %}
+<div class="name-minimal">
+    <h1>{{ personal_info.name }}</h1>
+</div>
+
+<div class="contact-minimal">
+    {% if personal_info.email %}<span>{{ personal_info.email }}</span>{% endif %}
+    {% if personal_info.phone %}<span>{{ personal_info.phone }}</span>{% endif %}
+    {% if personal_info.address %}<span>{{ personal_info.address }}</span>{% endif %}
+    {% if personal_info.linkedin %}<span>LinkedIn: {{ personal_info.linkedin }}</span>{% endif %}
+    {% if personal_info.github %}<span>GitHub: {{ personal_info.github }}</span>{% endif %}
+    {% if personal_info.website %}<span>Web: {{ personal_info.website }}</span>{% endif %}
+</div>
+
+{% if summary %}
+<div class="section">
+    <h2>Summary</h2>
+    <p style="margin: 0; text-align: justify; font-size: 9.5pt; color: #374151;">{{ summary }}</p>
+</div>
+{% endif %}
+
+{% if work_experience %}
+<div class="section">
+    <h2>Experience</h2>
+    {% for job in work_experience %}
+    <div class="item">
+        <div class="item-header">
+            <span class="bold-accent">{{ job.position }}</span>
+            <span style="font-weight: 500;">{{ job.start_date }} – {{ job.end_date if job.end_date else 'Present' }}</span>
+        </div>
+        <div class="item-sub">
+            <span>{{ job.company }}</span>
+        </div>
+        {% if job.responsibilities %}
+        <ul style="font-size: 9.5pt; color: #4B5563; padding-left: 15px; margin-top: 5px;">
+            {% for resp in job.responsibilities %}
+            <li style="margin-bottom: 2px;">{{ resp }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if education %}
+<div class="section">
+    <h2>Education</h2>
+    {% for edu in education %}
+    <div class="item">
+        <div class="item-header">
+            <span class="bold-accent">{{ edu.institution }}</span>
+            <span style="font-weight: 500;">{{ edu.start_year }} – {{ edu.end_year if edu.end_year else 'Present' }}</span>
+        </div>
+        <div class="item-sub">
+            <span>{{ edu.degree }}{% if edu.field %} - {{ edu.field }}{% endif %}</span>
+            {% if edu.gpa %}<span>GPA: {{ edu.gpa }}</span>{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if skills %}
+<div class="section">
+    <h2>Skills</h2>
+    <div class="skills-list">
+        {% for skill in skills %}
+        <span class="badge">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if certifications %}
+<div class="section">
+    <h2>Certifications</h2>
+    {% for cert in certifications %}
+    <div class="item" style="margin-bottom: 5px; font-size: 9.5pt;">
+        <div style="display: flex; justify-content: space-between;">
+            <span class="bold-accent">{{ cert.name }}</span>
+            <span>{{ cert.year if cert.year else '' }}</span>
+        </div>
+        {% if cert.issuer %}
+        <div style="color: #6B7280; font-size: 9pt;">Issuer: {{ cert.issuer }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if languages %}
+<div class="section">
+    <h2>Languages</h2>
+    <div class="languages-list">
+        {% for lang in languages %}
+        <span class="badge">{{ lang }}</span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

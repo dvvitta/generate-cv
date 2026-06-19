@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block extra_style %}
+h2 {
+    color: #1E3A5F;
+    border-bottom: 2px solid #1E3A5F;
+}
+.name-header {
+    text-align: center;
+}
+.name-header h1 {
+    color: #1E3A5F;
+    margin-bottom: 5px;
+}
+.contact-info {
+    text-align: center;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.bold-accent {
+    color: #1E3A5F;
+    font-weight: bold;
+}
+{% endblock %}
+
+{% block content %}
+<div class="name-header">
+    <h1>{{ personal_info.name }}</h1>
+</div>
+
+<div class="contact-info">
+    {% if personal_info.email %}<span>📧 {{ personal_info.email }}</span>{% endif %}
+    {% if personal_info.phone %}<span>📞 {{ personal_info.phone }}</span>{% endif %}
+    {% if personal_info.address %}<span>📍 {{ personal_info.address }}</span>{% endif %}
+    {% if personal_info.linkedin %}<span>🔗 LinkedIn: {{ personal_info.linkedin }}</span>{% endif %}
+    {% if personal_info.github %}<span>💻 GitHub: {{ personal_info.github }}</span>{% endif %}
+    {% if personal_info.website %}<span>🌐 Web: {{ personal_info.website }}</span>{% endif %}
+</div>
+
+{% if summary %}
+<div class="section">
+    <h2>Ringkasan Profesional</h2>
+    <p style="margin: 0; text-align: justify;">{{ summary }}</p>
+</div>
+{% endif %}
+
+{% if work_experience %}
+<div class="section">
+    <h2>Pengalaman Kerja</h2>
+    {% for job in work_experience %}
+    <div class="item">
+        <div class="item-header">
+            <span class="bold-accent">{{ job.position }}</span>
+            <span>{{ job.start_date }} – {{ job.end_date if job.end_date else 'Sekarang' }}</span>
+        </div>
+        <div class="item-sub">
+            <span>{{ job.company }}</span>
+        </div>
+        {% if job.responsibilities %}
+        <ul>
+            {% for resp in job.responsibilities %}
+            <li>{{ resp }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if education %}
+<div class="section">
+    <h2>Pendidikan</h2>
+    {% for edu in education %}
+    <div class="item">
+        <div class="item-header">
+            <span class="bold-accent">{{ edu.institution }}</span>
+            <span>{{ edu.start_year }} – {{ edu.end_year if edu.end_year else 'Sekarang' }}</span>
+        </div>
+        <div class="item-sub">
+            <span>{{ edu.degree }}{% if edu.field %} - {{ edu.field }}{% endif %}</span>
+            {% if edu.gpa %}<span>IPK/Nilai: {{ edu.gpa }}</span>{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if skills %}
+<div class="section">
+    <h2>Keahlian</h2>
+    <div class="skills-list">
+        {% for skill in skills %}
+        <span class="badge">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if certifications %}
+<div class="section">
+    <h2>Sertifikasi</h2>
+    {% for cert in certifications %}
+    <div class="item" style="margin-bottom: 5px;">
+        <div style="display: flex; justify-content: space-between;">
+            <span style="font-weight: bold;">{{ cert.name }}</span>
+            <span>{{ cert.year if cert.year else '' }}</span>
+        </div>
+        {% if cert.issuer %}
+        <div style="font-size: 9.5pt; color: #4A4A4A; font-style: italic;">Penerbit: {{ cert.issuer }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if languages %}
+<div class="section">
+    <h2>Bahasa</h2>
+    <div class="languages-list">
+        {% for lang in languages %}
+        <span class="badge">{{ lang }}</span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

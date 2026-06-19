@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview & Edit CV - AI CV Generator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#64748B',
+                        success: '#16A34A',
+                        error: '#DC2626',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Dashboard Header -->
+    <header class="bg-white border-b border-slate-200 py-3 px-6 shrink-0 flex items-center justify-between z-40 shadow-sm">
+        <div class="flex items-center gap-3">
+            <a href="index.html" class="flex items-center text-slate-500 hover:text-slate-900 transition-colors font-semibold text-sm gap-1">
+                <span>←</span> Kembali
+            </a>
+            <div class="h-4 w-px bg-slate-300"></div>
+            <div>
+                <h1 class="font-bold text-base text-slate-900 leading-tight">Edit & Preview CV</h1>
+                <span class="text-xs text-slate-400">Sesuaikan data Anda sebelum mengunduh PDF</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-3">
+            <!-- Template Quick Switcher -->
+            <div class="flex items-center gap-2">
+                <label for="template-select" class="text-xs font-bold text-slate-400 uppercase">Template:</label>
+                <select id="template-select" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-lg px-2.5 py-1.5 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="1">Classic ATS</option>
+                    <option value="2">Modern ATS</option>
+                    <option value="3">Minimal ATS</option>
+                </select>
+            </div>
+
+            <!-- Refresh Button -->
+            <button id="update-preview-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-1.5 rounded-lg border border-slate-200 text-sm transition-all duration-150 flex items-center gap-1.5">
+                🔄 Update Preview
+            </button>
+
+            <!-- Download Button -->
+            <button id="download-pdf-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-1.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-150 text-sm flex items-center gap-1.5">
+                📥 Download PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Workspace Container (Split Screen) -->
+    <div class="flex-grow flex overflow-hidden">
+        
+        <!-- Left Panel: Edit Form -->
+        <aside class="w-1/2 bg-white border-r border-slate-200 overflow-y-auto p-6 flex flex-col gap-6">
+            <h2 class="font-bold text-lg text-slate-950 border-b border-slate-100 pb-3 flex items-center justify-between">
+                <span>📝 Formulir Data CV</span>
+                <span class="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Disunting</span>
+            </h2>
+
+            <form id="cv-edit-form" class="space-y-6">
+                <!-- Personal Info Section -->
+                <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-150">
+                    <h3 class="font-bold text-slate-800 text-sm mb-3 uppercase tracking-wider">Informasi Pribadi</h3>
+                    <div class="grid grid-cols-2 gap-3.5">
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Nama Lengkap</label>
+                            <input type="text" id="pi-name" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Email</label>
+                            <input type="email" id="pi-email" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Telepon</label>
+                            <input type="text" id="pi-phone" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Alamat</label>
+                            <input type="text" id="pi-address" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">LinkedIn URL</label>
+                            <input type="text" id="pi-linkedin" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1">GitHub Username</label>
+                            <input type="text" id="pi-github" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-slate-400 mb-1">Website Pribadi</label>
+                            <input type="text" id="pi-website" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-150">
+                    <h3 class="font-bold text-slate-800 text-sm mb-3 uppercase tracking-wider font-semibold">Ringkasan Profil</h3>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">Deskripsi Singkat</label>
+                    <textarea id="cv-summary" rows="3" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                </div>
+
+                <!-- Experience Section -->
+                <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-150">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider font-semibold">Pengalaman Kerja</h3>
+                        <button type="button" id="add-experience-btn" class="text-xs bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold px-2.5 py-1 rounded">
+                            + Tambah
+                        </button>
+                    </div>
+                    <div id="experience-list" class="space-y-4">
+                        <!-- Dynamic items -->
+                    </div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-150">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider font-semibold">Pendidikan</h3>
+                        <button type="button" id="add-education-btn" class="text-xs bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold px-2.5 py-1 rounded">
+                            + Tambah
+                        </button>
+                    </div>
+                    <div id="education-list" class="space-y-4">
+                        <!-- Dynamic items -->
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-150">
+                    <h3 class="font-bold text-slate-800 text-sm mb-3 uppercase tracking-wider font-semibold">Keahlian (Pisahkan dengan koma)</h3>
+                    <input type="text" id="cv-skills" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" placeholder="Python, FastAPI, HTML, CSS, JavaScript">
+                </div>
+
+                <!-- Certifications Section -->
+                <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-150">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider font-semibold">Sertifikasi</h3>
+                        <button type="button" id="add-certification-btn" class="text-xs bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold px-2.5 py-1 rounded">
+                            + Tambah
+                        </button>
+                    </div>
+                    <div id="certifications-list" class="space-y-3">
+                        <!-- Dynamic items -->
+                    </div>
+                </div>
+
+                <!-- Languages Section -->
+                <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-150">
+                    <h3 class="font-bold text-slate-800 text-sm mb-3 uppercase tracking-wider font-semibold">Bahasa (Pisahkan dengan koma)</h3>
+                    <input type="text" id="cv-languages" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" placeholder="Indonesia, Inggris, Jepang">
+                </div>
+            </form>
+        </aside>
+
+        <!-- Right Panel: PDF/HTML Live Preview -->
+        <main class="w-1/2 bg-slate-100 flex flex-col relative h-full">
+            <!-- Loading Indicator for Preview -->
+            <div id="preview-loader" class="absolute inset-0 bg-slate-100/80 backdrop-blur-sm z-30 flex flex-col items-center justify-center hidden">
+                <div class="spinner mb-3"></div>
+                <p class="text-sm font-semibold text-slate-600">Memperbarui Pratinjau CV...</p>
+            </div>
+            
+            <!-- CV Display IFrame -->
+            <iframe id="preview-iframe" class="w-full h-full border-none bg-white shadow-inner" src="about:blank"></iframe>
+        </main>
+    </div>
+
+    <!-- API and preview-specific code -->
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block extra_style %}
+h2 {
+    color: #2563EB;
+    border-bottom: 2px solid #2563EB;
+}
+.header-modern {
+    border-left: 6px solid #2563EB;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+.header-modern h1 {
+    color: #2563EB;
+    font-size: 26pt;
+    margin: 0;
+}
+.header-modern .title-tag {
+    font-size: 12pt;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+    font-weight: 600;
+}
+.contact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}
+.contact-item {
+    width: 50%;
+    font-size: 9.5pt;
+    margin-bottom: 5px;
+    color: #334155;
+    display: flex;
+    align-items: center;
+}
+.contact-item span {
+    margin-right: 8px;
+}
+.bold-accent {
+    color: #2563EB;
+    font-weight: bold;
+}
+{% endblock %}
+
+{% block content %}
+<div class="header-modern">
+    <h1>{{ personal_info.name }}</h1>
+    {% if summary %}
+    <div class="title-tag">Professional Resume</div>
+    {% endif %}
+</div>
+
+<div class="contact-grid">
+    {% if personal_info.email %}
+    <div class="contact-item"><span>✉️</span> {{ personal_info.email }}</div>
+    {% endif %}
+    {% if personal_info.phone %}
+    <div class="contact-item"><span>📞</span> {{ personal_info.phone }}</div>
+    {% endif %}
+    {% if personal_info.address %}
+    <div class="contact-item"><span>📍</span> {{ personal_info.address }}</div>
+    {% endif %}
+    {% if personal_info.linkedin %}
+    <div class="contact-item"><span>🔗</span> linkedin.com/in/{{ personal_info.linkedin }}</div>
+    {% endif %}
+    {% if personal_info.github %}
+    <div class="contact-item"><span>💻</span> github.com/{{ personal_info.github }}</div>
+    {% endif %}
+    {% if personal_info.website %}
+    <div class="contact-item"><span>🌐</span> {{ personal_info.website }}</div>
+    {% endif %}
+</div>
+
+{% if summary %}
+<div class="section">
+    <h2>Tentang Saya</h2>
+    <p style="margin: 0; text-align: justify; color: #334155;">{{ summary }}</p>
+</div>
+{% endif %}
+
+{% if work_experience %}
+<div class="section">
+    <h2>Pengalaman Profesional</h2>
+    {% for job in work_experience %}
+    <div class="item">
+        <div class="item-header">
+            <span class="bold-accent">{{ job.position }}</span>
+            <span style="color: #64748B;">{{ job.start_date }} – {{ job.end_date if job.end_date else 'Sekarang' }}</span>
+        </div>
+        <div class="item-sub">
+            <span style="font-weight: 600;">{{ job.company }}</span>
+        </div>
+        {% if job.responsibilities %}
+        <ul style="color: #334155;">
+            {% for resp in job.responsibilities %}
+            <li>{{ resp }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if education %}
+<div class="section">
+    <h2>Riwayat Pendidikan</h2>
+    {% for edu in education %}
+    <div class="item">
+        <div class="item-header">
+            <span class="bold-accent">{{ edu.institution }}</span>
+            <span style="color: #64748B;">{{ edu.start_year }} – {{ edu.end_year if edu.end_year else 'Sekarang' }}</span>
+        </div>
+        <div class="item-sub">
+            <span style="font-weight: 600;">{{ edu.degree }}{% if edu.field %} - {{ edu.field }}{% endif %}</span>
+            {% if edu.gpa %}<span>IPK: {{ edu.gpa }}</span>{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if skills %}
+<div class="section">
+    <h2>Keahlian Teknikal</h2>
+    <div class="skills-list">
+        {% for skill in skills %}
+        <span class="badge" style="background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE;">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if certifications %}
+<div class="section">
+    <h2>Sertifikasi & Lisensi</h2>
+    {% for cert in certifications %}
+    <div class="item" style="margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; font-weight: 600; color: #1E293B;">
+            <span>{{ cert.name }}</span>
+            <span style="color: #64748B; font-weight: normal;">{{ cert.year if cert.year else '' }}</span>
+        </div>
+        {% if cert.issuer %}
+        <div style="font-size: 9.2pt; color: #64748B;">Penerbit: {{ cert.issuer }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if languages %}
+<div class="section">
+    <h2>Penguasaan Bahasa</h2>
+    <div class="languages-list">
+        {% for lang in languages %}
+        <span class="badge" style="background: #F1F5F9; color: #334155; border: 1px solid #E2E8F0;">{{ lang }}</span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
