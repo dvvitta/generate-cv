@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
+    
     // Check if we have data in session storage
     const storedData = sessionStorage.getItem('extracted_cv_data');
     if (!storedData) {
         alert('Data CV tidak ditemukan. Silakan unggah dokumen terlebih dahulu.');
-        window.location.href = 'index.html';
+        window.location.href = '/';
         return;
     }
 

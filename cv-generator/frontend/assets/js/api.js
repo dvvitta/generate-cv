@@ -1,87 +1,175 @@
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = 'http://127.0.0.1:8000/api';
 
 window.API = {
-    /**
-     * Upload files to the backend
-     * @param {FileList|File[]} files 
-     */
+
+    // =========================
+    // UPLOAD FILE
+    // =========================
     async uploadFiles(files) {
+
         const formData = new FormData();
+
         for (let i = 0; i < files.length; i++) {
             formData.append('files', files[i]);
         }
-        
+
         try {
-            const response = await fetch(`${API_BASE_URL}/upload`, {
-                method: 'POST',
-                body: formData
-            });
+
+            const response = await fetch(
+                `${API_BASE_URL}/upload`,
+                {
+                    method: 'POST',
+                    body: formData
+                }
+            );
+
+            console.log("UPLOAD STATUS:", response.status);
+
             const result = await response.json();
+
+            console.log("UPLOAD RESULT:", result);
+
             if (!response.ok) {
-                throw new Error(result.detail || 'Gagal mengunggah file.');
+                throw new Error(
+                    result.detail ||
+                    'Gagal upload file'
+                );
             }
-            return result; // Format: { success: true, data: [file_ids], error: null }
+
+            return result;
+
         } catch (error) {
-            console.error('Error uploading files:', error);
+
+            console.error(
+                "Error uploading files:",
+                error
+            );
+
             throw error;
         }
     },
 
-    /**
-     * Request AI information extraction from uploaded files
-     * @param {string[]} fileIds 
-     */
+    // =========================
+    // EXTRACT CV
+    // =========================
     async extractCV(fileIds) {
-        try {
-            const response = await fetch(`${API_BASE_URL}/extract`, {
+
+    try {
+
+        console.log("================================");
+        console.log("MULAI EXTRACT");
+        console.log("fileIds:", fileIds);
+
+        const response = await fetch(
+            `${API_BASE_URL}/extract`,
+            {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ file_ids: fileIds })
-            });
-            const result = await response.json();
-            if (!response.ok) {
-                throw new Error(result.detail || 'Gagal mengekstrak data dari dokumen.');
+                body: JSON.stringify({
+                    file_ids: fileIds
+                })
             }
-            return result; // Format: { success: true, data: { cv_data: {...}, session_id: '...' }, error: null }
-        } catch (error) {
-            console.error('Error extracting CV:', error);
-            throw error;
-        }
-    },
+        );
 
-    /**
-     * Request PDF generation based on CVData and Template ID
-     * @param {Object} cvData 
-     * @param {number} templateId 
-     */
+        console.log("Status:", response.status);
+        console.log("OK:", response.ok);
+
+        const text = await response.text();
+
+        console.log("RAW RESPONSE:");
+        console.log(text);
+
+        let result = null;
+
+        try {
+            result = JSON.parse(text);
+        }
+        catch (jsonError) {
+
+            console.log("JSON PARSE ERROR");
+            console.log(jsonError);
+
+            throw new Error(
+                "Backend tidak mengirim JSON.\n\n" +
+                text
+            );
+        }
+
+        console.log("PARSED RESULT:");
+        console.log(result);
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.detail ||
+                result.error ||
+                "Backend Error"
+            );
+        }
+
+        return result;
+
+    }
+    catch (error) {
+
+        console.log("===== ERROR DI extractCV =====");
+        console.log(error);
+
+        throw error;
+    }
+},
+
+    // =========================
+    // GENERATE CV
+    // =========================
     async generateCV(cvData, templateId) {
+
         try {
-            const response = await fetch(`${API_BASE_URL}/generate`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ cv_data: cvData, template_id: parseInt(templateId) })
-            });
+
+            const response = await fetch(
+                `${API_BASE_URL}/generate`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        cv_data: cvData,
+                        template_id: parseInt(templateId)
+                    })
+                }
+            );
+
             const result = await response.json();
+
             if (!response.ok) {
-                throw new Error(result.detail || 'Gagal menghasilkan CV.');
+
+                throw new Error(
+                    result.detail ||
+                    'Gagal generate CV'
+                );
             }
-            return result; // Format: { success: true, data: { file_id: '...', preview_url: '...' }, error: null }
+
+            return result;
+
         } catch (error) {
-            console.error('Error generating CV:', error);
+
+            console.error(
+                "Error generating CV:",
+                error
+            );
+
             throw error;
         }
     },
 
-    /**
-     * Get the URL for downloading/previewing the CV
-     * @param {string} fileId 
-     * @param {string} format 'pdf'|'html'
-     */
+    // =========================
+    // DOWNLOAD URL
+    // =========================
     getDownloadUrl(fileId, format = 'pdf') {
+
         return `${API_BASE_URL}/download/${fileId}?format=${format}`;
     }
 };

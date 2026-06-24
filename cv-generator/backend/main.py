@@ -6,12 +6,16 @@ import threading
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.config import UPLOAD_DIR, OUTPUT_DIR
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from backend.config import UPLOAD_DIR, OUTPUT_DIR, BASE_DIR
 from backend.routers import upload, extract, generate, download
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 
 def cleanup_old_files_loop():
     """
@@ -66,24 +70,42 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Konfigurasi CORS agar frontend dapat mengakses API dari localhost atau origin lainnya
+# Konfigurasi CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Mengizinkan semua origin untuk development
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Register Routers dengan prefix /api
+# ─── API Routes ────────────────────────────────────────────────────────────────
 app.include_router(upload.router, prefix="/api", tags=["Upload"])
 app.include_router(extract.router, prefix="/api", tags=["Extract"])
 app.include_router(generate.router, prefix="/api", tags=["Generate"])
 app.include_router(download.router, prefix="/api", tags=["Download"])
 
+# ─── Frontend HTML Routes ──────────────────────────────────────────────────────
 @app.get("/")
-def read_root():
-    return {
-        "message": "CV Generator API is running. Access the API documentation at /docs",
-        "success": True
-    }
+async def serve_index():
+    """Serve halaman utama frontend."""
+    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+
+@app.get("/preview.html")
+async def serve_preview():
+    """Serve halaman preview CV."""
+    return FileResponse(os.path.join(FRONTEND_DIR, "preview.html"))
+
+@app.get("/index.html")
+async def serve_index_alt():
+    """Redirect /index.html → / (untuk kompatibilitas link lama)."""
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse(url="/")
+
+@app.get("/api/health")
+async def health_check():
+    """Health check endpoint."""
+    return {"success": True, "message": "CV Generator API is running."}
+
+# ─── Frontend Static Assets (JS, CSS, IMG) ────────────────────────────────────
+app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIR, "assets")), name="assets")

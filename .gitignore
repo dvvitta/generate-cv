@@ -1,0 +1,43 @@
+# Virtual environments
+venv/
+.venv/
+env/
+cv-generator/venv/
+cv-generator/.venv/
+cv-generator/env/
+
+# Environment / Secret variables
+.env
+.env.local
+.env.*.local
+cv-generator/.env
+
+# Temporary folders (Uploads and PDF/HTML outputs)
+cv-generator/temp/
+cv-generator/temp/uploads/
+cv-generator/temp/outputs/
+
+# Python cache and compilation files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# System / OS-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Markdown log / instructions files (not needed in github)
+AGENT.md
+gemini.md
+cv-generator/AGENT.md

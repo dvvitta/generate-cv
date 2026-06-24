@@ -3,7 +3,7 @@ from jinja2 import Environment, FileSystemLoader
 from backend.config import BASE_DIR, OUTPUT_DIR
 from backend.models.cv_schema import CVData
 
-TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
+TEMPLATES_DIR = os.path.join(BASE_DIR, "backend", "templates")
 env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
 
 def generate_cv_html(cv_data: CVData, template_id: int) -> str:
