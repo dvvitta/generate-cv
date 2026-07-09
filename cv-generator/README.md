@@ -1,6 +1,6 @@
 # CV Generator Otomatis (ATS-Friendly)
 
-Aplikasi berbasis web untuk generate CV ATS-friendly secara otomatis menggunakan AI Gemini 2.0 Flash.
+Aplikasi berbasis web untuk generate CV ATS-friendly secara otomatis menggunakan AI Gemini.
 
 ## Setup & Instalasi
 

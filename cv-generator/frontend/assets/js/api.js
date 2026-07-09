@@ -2,9 +2,8 @@ const API_BASE_URL = 'http://127.0.0.1:8000/api';
 
 window.API = {
 
-    // =========================
     // UPLOAD FILE
-    // =========================
+   
     async uploadFiles(files) {
 
         const formData = new FormData();
@@ -49,24 +48,27 @@ window.API = {
         }
     },
 
-    // =========================
+   
     // EXTRACT CV
-    // =========================
-    async extractCV(fileIds) {
-
+   
+    async extractCV(fileIds) { // Kembalikan parameter ke fileIds
     try {
-
         console.log("================================");
         console.log("MULAI EXTRACT");
         console.log("fileIds:", fileIds);
 
+        // Gunakan URL yang sudah terbukti pas menembak ke backend
+        const TARGET_URL = 'http://127.0.0.1:8000/api/extract';
+
         const response = await fetch(
-            `${API_BASE_URL}/extract`,
+            TARGET_URL,
             {
                 method: 'POST',
                 headers: {
+                    // Beritahu backend kalau kita mengirim data teks JSON rapi
                     'Content-Type': 'application/json'
                 },
+                // Kirim ID File yang dibungkus dalam objek JSON
                 body: JSON.stringify({
                     file_ids: fileIds
                 })
@@ -77,53 +79,32 @@ window.API = {
         console.log("OK:", response.ok);
 
         const text = await response.text();
-
-        console.log("RAW RESPONSE:");
-        console.log(text);
+        console.log("RAW RESPONSE:", text);
 
         let result = null;
-
         try {
             result = JSON.parse(text);
+        } catch (jsonError) {
+            console.log("JSON PARSE ERROR", jsonError);
+            throw new Error("Backend tidak mengirim JSON.\n\n" + text);
         }
-        catch (jsonError) {
-
-            console.log("JSON PARSE ERROR");
-            console.log(jsonError);
-
-            throw new Error(
-                "Backend tidak mengirim JSON.\n\n" +
-                text
-            );
-        }
-
-        console.log("PARSED RESULT:");
-        console.log(result);
 
         if (!response.ok) {
-
-            throw new Error(
-                result.detail ||
-                result.error ||
-                "Backend Error"
-            );
+            throw new Error(result.detail || result.error || "Backend Error");
         }
 
         return result;
 
-    }
-    catch (error) {
-
+    } catch (error) {
         console.log("===== ERROR DI extractCV =====");
         console.log(error);
-
         throw error;
     }
 },
 
-    // =========================
+ 
     // GENERATE CV
-    // =========================
+  
     async generateCV(cvData, templateId) {
 
         try {
@@ -165,9 +146,9 @@ window.API = {
         }
     },
 
-    // =========================
+ 
     // DOWNLOAD URL
-    // =========================
+
     getDownloadUrl(fileId, format = 'pdf') {
 
         return `${API_BASE_URL}/download/${fileId}?format=${format}`;

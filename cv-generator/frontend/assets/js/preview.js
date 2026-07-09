@@ -204,7 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
         certListContainer.appendChild(div);
     }
 
-    // Gather data from form inputs and build CVData object
     function getCVDataFromForm() {
         // Personal Info
         const name = document.getElementById('pi-name').value;

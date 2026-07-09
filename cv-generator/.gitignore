@@ -19,5 +19,3 @@ cv-generator/backend/temp/
 # System files
 .DS_Store
 Thumbs.db
-AGENT.md
-gemini.md

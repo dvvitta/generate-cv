@@ -79,13 +79,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ─── API Routes ────────────────────────────────────────────────────────────────
+# API Routes 
 app.include_router(upload.router, prefix="/api", tags=["Upload"])
 app.include_router(extract.router, prefix="/api", tags=["Extract"])
 app.include_router(generate.router, prefix="/api", tags=["Generate"])
 app.include_router(download.router, prefix="/api", tags=["Download"])
 
-# ─── Frontend HTML Routes ──────────────────────────────────────────────────────
+# Frontend HTML Routes 
 @app.get("/")
 async def serve_index():
     """Serve halaman utama frontend."""
@@ -107,5 +107,5 @@ async def health_check():
     """Health check endpoint."""
     return {"success": True, "message": "CV Generator API is running."}
 
-# ─── Frontend Static Assets (JS, CSS, IMG) ────────────────────────────────────
+#Frontend Static Assets (JS, CSS, IMG) 
 app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIR, "assets")), name="assets")

@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI CV Generator - ATS Friendly</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -30,11 +29,6 @@
         class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
       >
         <div class="flex items-center gap-3">
-          <div
-            class="bg-blue-600 text-white p-2 rounded-lg font-bold text-xl tracking-tight shadow-md flex items-center justify-center w-10 h-10"
-          >
-            CV
-          </div>
           <div>
             <h1 class="font-bold text-lg text-slate-900 leading-none">
               AI-Powered Markdown Resume/Portfolio Builder
@@ -45,14 +39,6 @@
           </div>
         </div>
         <div class="flex items-center gap-4">
-          <span
-            class="text-xs px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full font-semibold border border-blue-100 flex items-center gap-1.5"
-          >
-            <span
-              class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping"
-            ></span>
-            Gemini 3.1 Flash Lite Active
-          </span>
         </div>
       </div>
     </header>
@@ -235,15 +221,13 @@
 
         <!-- Submit Section -->
         <div class="text-center mt-4">
-          <button
-            id="generate-btn"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 text-base w-full sm:w-auto"
-          >
-            Generate CV Saya
-          </button>
-        </div>
-      </div>
-    </main>
+  <button
+    id="generate-btn"
+    type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 text-base w-full sm:w-auto"
+  >
+    Generate CV Saya
+  </button>
+</div>
 
     <!-- Footer -->
     <footer
@@ -306,9 +290,8 @@
           loadingModal.classList.remove("hidden");
 
           try {
-            // ======================
+            
             // STEP 1 - Upload File
-            // ======================
             loadingTitle.textContent = "Mengunggah Dokumen";
             loadingDesc.textContent = "Menyimpan file ke server...";
             loadingBar.style.width = "30%";
@@ -331,9 +314,7 @@
 
             const fileIds = uploadRes.data;
 
-            // ======================
             // STEP 2 - Extract AI
-            // ======================
             loadingTitle.textContent = "AI Sedang Mengekstrak";
             loadingDesc.textContent =
               "Gemini AI sedang menganalisis dokumen...";
@@ -351,9 +332,7 @@
               throw new Error(extractRes.error || "Gagal mengekstrak data.");
             }
 
-            // ======================
             // STEP 3 - Simpan Session
-            // ======================
             loadingTitle.textContent = "Menyimpan Data";
             loadingDesc.textContent = "Menyiapkan halaman preview...";
             loadingBar.style.width = "90%";
@@ -378,16 +357,17 @@
               throw new Error("Gagal menyimpan ke Session Storage");
             }
 
-            // ======================
+            
             // STEP 4 - Redirect
-            // ======================
+            
             loadingBar.style.width = "100%";
 
-            console.log("Redirect ke preview.html");
+            console.log("Redirect ke /preview.html");
 
             setTimeout(() => {
-              window.location.href = "preview.html";
-            }, 1000);
+              // Gunakan path absolut agar berjalan baik via HTTP server
+              window.location.href = "/preview.html";
+            }, 800);
           } catch (error) {
             console.log("===== DEBUG ERROR =====");
             console.log("Object Error :", error);
@@ -405,11 +385,21 @@
 
             loadingModal.classList.add("hidden");
 
-            alert(
-              `Terjadi kesalahan:\n\n` +
-                `Nama : ${error.name}\n` +
-                `Pesan : ${error.message}`,
-            );
+            // Pesan error yang lebih ramah pengguna
+            let userMessage = error.message || 'Terjadi kesalahan tidak diketahui.';
+            
+            // Deteksi error quota Gemini
+            if (userMessage.toLowerCase().includes('kuota') || 
+                userMessage.toLowerCase().includes('quota') ||
+                userMessage.toLowerCase().includes('429')) {
+              userMessage = '⏳ API Gemini sedang penuh (quota habis).\n\nSilakan tunggu 1-2 menit lalu coba lagi.';
+            } else if (userMessage.toLowerCase().includes('fetch') || 
+                       userMessage.toLowerCase().includes('network') ||
+                       userMessage.toLowerCase().includes('failed to fetch')) {
+              userMessage = '🔌 Tidak dapat terhubung ke server.\n\nPastikan backend sudah berjalan di port 8000.';
+            }
+
+            alert(`❌ Gagal Generate CV\n\n${userMessage}`);
           }
         });
       });
