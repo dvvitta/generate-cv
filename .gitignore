@@ -37,7 +37,3 @@ htmlcov/
 ehthumbs.db
 Thumbs.db
 
-# Markdown log / instructions files (not needed in github)
-AGENT.md
-gemini.md
-cv-generator/AGENT.md
